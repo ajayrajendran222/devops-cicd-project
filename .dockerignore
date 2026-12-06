@@ -1,0 +1,8 @@
+.git
+.gitignore
+Jenkinsfile
+README.md
+terraform/
+scripts/
+*.pem
+*.tfstate*
