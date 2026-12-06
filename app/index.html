@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio website deployed automatically with GitHub, Jenkins, Docker and Terraform on AWS">
+  <title>Ajay Rajendran | DevOps Engineer</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== NAVIGATION BAR ========== -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#home" class="logo">Your<span>Name</span></a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+      <nav>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#deployment" class="nav-link">Deployment</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== HERO SECTION ========== -->
+    <section id="home" class="hero">
+      <div class="container hero-content">
+        <p class="hero-tag">Hello, I am</p>
+        <h1>Ajay Rajendran</h1>
+        <h2>Aspiring DevOps &amp; AWS Cloud Engineer</h2>
+        <p class="hero-text">
+          I build automated, reliable and secure cloud deployments.
+          This website itself is deployed automatically through a CI/CD pipeline:
+          every change I push to GitHub goes live on AWS without manual steps.
+        </p>
+        <div class="hero-buttons">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#deployment" class="btn btn-secondary">See Live Build Info</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ABOUT SECTION ========== -->
+    <section id="about" class="section">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <p class="section-text">
+          I am a cloud and DevOps enthusiast with hands-on experience in AWS services such as
+          EC2, S3, IAM, VPC, Route 53, CloudWatch and AWS Backup. I enjoy automating repetitive
+          work, building infrastructure as code and making deployments fast and safe.
+        </p>
+        <div class="stats">
+          <div class="stat-card"><span class="stat-number">8+</span><span class="stat-label">AWS services used</span></div>
+          <div class="stat-card"><span class="stat-number">5</span><span class="stat-label">DevOps tools in this project</span></div>
+          <div class="stat-card"><span class="stat-number">0</span><span class="stat-label">Manual deployment steps</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SKILLS SECTION ========== -->
+    <section id="skills" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Skills</h2>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3>Cloud (AWS)</h3>
+            <p>EC2, S3, IAM, VPC, Security Groups, Route 53, CloudWatch, AWS Backup</p>
+          </div>
+          <div class="skill-card">
+            <h3>CI/CD</h3>
+            <p>Jenkins pipelines, GitHub webhooks, automated build and deployment</p>
+          </div>
+          <div class="skill-card">
+            <h3>Containers</h3>
+            <p>Docker images and containers, Dockerfile, Docker Hub</p>
+          </div>
+          <div class="skill-card">
+            <h3>Infrastructure as Code</h3>
+            <p>Terraform providers, resources, variables, outputs and state</p>
+          </div>
+          <div class="skill-card">
+            <h3>Version Control</h3>
+            <p>Git, GitHub, branches, pull requests and merges</p>
+          </div>
+          <div class="skill-card">
+            <h3>Linux &amp; Scripting</h3>
+            <p>Linux administration, services, permissions and Bash scripting</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PROJECTS SECTION ========== -->
+    <section id="projects" class="section">
+      <div class="container">
+        <h2 class="section-title">Projects</h2>
+        <div class="projects-grid">
+          <article class="project-card">
+            <span class="project-badge">This website</span>
+            <h3>End-to-End CI/CD Pipeline on AWS</h3>
+            <p>
+              GitHub &rarr; Jenkins &rarr; Docker &rarr; Docker Hub &rarr; AWS EC2, with the
+              infrastructure created by Terraform. A git push automatically builds, tests and
+              deploys a new version of this site.
+            </p>
+            <p class="tech">GitHub &middot; Jenkins &middot; Docker &middot; Terraform &middot; AWS EC2</p>
+          </article>
+          <article class="project-card">
+            <span class="project-badge">AWS</span>
+            <h3>Disaster Recovery Solution</h3>
+            <p>
+              Cross-region backups with AWS Backup, S3 cross-region replication and Route 53
+              DNS failover to a standby EC2 server in another AWS Region.
+            </p>
+            <p class="tech">EC2 &middot; S3 &middot; AWS Backup &middot; Route 53</p>
+          </article>
+          <article class="project-card">
+            <span class="project-badge">Serverless</span>
+            <h3>Serverless E-commerce Store</h3>
+            <p>
+              Product catalogue, cart and orders built with Lambda, API Gateway and DynamoDB,
+              with the frontend hosted on Amazon S3.
+            </p>
+            <p class="tech">Lambda &middot; API Gateway &middot; DynamoDB &middot; S3</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== DEPLOYMENT INFO SECTION ========== -->
+    <!-- The pipeline will overwrite version.json on every build, so this box proves
+         which version is live after each automatic deployment. -->
+    <section id="deployment" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Live Deployment Info</h2>
+        <p class="section-text">This information is updated automatically by the CI/CD pipeline on every deployment.</p>
+        <div class="deploy-box">
+          <div class="deploy-row"><span>Version</span><strong id="app-version">loading...</strong></div>
+          <div class="deploy-row"><span>Jenkins build</span><strong id="build-number">loading...</strong></div>
+          <div class="deploy-row"><span>Git commit</span><strong id="git-commit">loading...</strong></div>
+          <div class="deploy-row"><span>Deployed at</span><strong id="deployed-at">loading...</strong></div>
+          <div class="deploy-row"><span>Environment</span><strong id="environment">loading...</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CONTACT SECTION ========== -->
+    <section id="contact" class="section">
+      <div class="container contact">
+        <h2 class="section-title">Contact</h2>
+        <p class="section-text">Open to entry-level DevOps Engineer and AWS Cloud Engineer roles.</p>
+        <div class="contact-links">
+          <a class="btn btn-primary" href="mailto:ajayrajendran222@gmail.com">Email Me</a>
+          <a class="btn btn-secondary" href="https://github.com/ajayrajendran222" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-secondary" href="https://www.linkedin.com/in/ajay-rajendran-5b5024230/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <p>&copy; <span id="year"></span> Ajay Rajendran &middot; Deployed with GitHub, Jenkins, Docker &amp; Terraform on AWS</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
